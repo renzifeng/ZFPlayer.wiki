@@ -16,3 +16,22 @@
 `controlView`迁移指南：
 * `playerView`内部提供了一个封面图，旨在解决播放时候闪一下的问题，所以设置封面图时候直接设置`[self.player.currentPlayerManager.view.coverImageView setImageWithURLString:coverUrl placeholder:placeholder];
 `即可，不必在playerView上insertView了。需要注意的是，cover要和视频是一样比例的，不然会出现刚开始播放时候封面显示异常问题！
+
+对应的控制器要修改成以下,或者直接删除之前重写的转屏、状态栏相关代码
+```objc
+- (BOOL)shouldAutorotate {
+    return NO;
+}
+
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskPortrait;
+}
+
+- (UIStatusBarStyle)preferredStatusBarStyle {
+    return UIStatusBarStyleDefault;
+}
+
+- (BOOL)prefersStatusBarHidden {
+    return NO;
+}
+```
